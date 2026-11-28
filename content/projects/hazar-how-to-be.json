@@ -1,0 +1,101 @@
+{
+  "slug": "hazar-how-to-be",
+  "title": "HAZAR — How To Be",
+  "subtitle": "Brand Identity & Creative Direction",
+  "cover": "hazar-02.jpg",
+  "assetPrefix": "hazar-",
+  "noRounding": true,
+  "flushBanners": true,
+  "blocks": [
+    {
+      "type": "text",
+      "heading": "By Hazar",
+      "body": "A personal project, created with love.\n\nI had the pleasure of creating the brand identity for my wife's bohemian-inspired handmade and event planning studio, originally established in Damascus, Syria, before relocating to Erbil, Iraq.\n\nBorn from Hazar's creativity, imagination and passion for craftsmanship, the studio began with gift wrapping, handmade accessories, floral arrangements, wax creations and decorative pieces, gradually evolving into an event planning studio.\n\nThe identity celebrates the beauty of handmade craftsmanship, individuality and creative expression.\n\nWhile preserving the essence of Oriental aesthetics, the visual identity brings together simplicity and modern typography. The result is a distinctive visual language that bridges two cultures, balancing traditional influences with contemporary design and the free-spirited character of bohemian style."
+    },
+    {
+      "type": "fullBleed",
+      "image": "hazar-01.jpg",
+      "size": "contained"
+    },
+    {
+      "type": "fullBleed",
+      "image": "hazar-02.jpg",
+      "size": "contained"
+    },
+    {
+      "type": "fullBleed",
+      "image": "hazar-03.gif",
+      "size": "contained"
+    },
+    {
+      "type": "fullBleed",
+      "image": "hazar-04.jpg",
+      "size": "contained"
+    },
+    {
+      "type": "fullBleed",
+      "image": "hazar-05.jpg",
+      "size": "contained"
+    },
+    {
+      "type": "fullBleed",
+      "image": "hazar-06.jpg",
+      "size": "contained"
+    },
+    {
+      "type": "fullBleed",
+      "image": "hazar-07.jpg",
+      "size": "contained"
+    },
+    {
+      "type": "fullBleed",
+      "image": "hazar-08.jpg",
+      "size": "contained"
+    },
+    {
+      "type": "fullBleed",
+      "image": "hazar-09.jpg",
+      "size": "contained"
+    },
+    {
+      "type": "fullBleed",
+      "image": "hazar-10.jpg",
+      "size": "contained"
+    },
+    {
+      "type": "fullBleed",
+      "image": "hazar-11.jpg",
+      "size": "contained"
+    },
+    {
+      "type": "fullBleed",
+      "image": "hazar-12.jpg",
+      "size": "contained"
+    },
+    {
+      "type": "fullBleed",
+      "image": "hazar-13.jpg",
+      "size": "contained"
+    },
+    {
+      "type": "fullBleed",
+      "image": "hazar-14.jpg",
+      "size": "contained"
+    },
+    {
+      "type": "fullBleed",
+      "image": "hazar-15.jpg",
+      "size": "contained"
+    },
+    {
+      "type": "fullBleed",
+      "image": "hazar-16.jpg",
+      "size": "contained"
+    },
+    {
+      "type": "fullBleed",
+      "image": "hazar-17.jpg",
+      "size": "contained"
+    }
+  ]
+}

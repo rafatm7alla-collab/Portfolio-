@@ -161,6 +161,15 @@ export const projects: WorkProject[] = [
     href: '/projects/praline',
   },
   {
+    id: 'hazar-how-to-be',
+    title: 'HAZAR — How To Be',
+    client: null, // personal project — Hazar's studio
+    year: null, // ⚠️ not supplied
+    categories: ['brand-identity-guidelines'],
+    cover: '/projects/hazar-how-to-be/hazar-02.jpg',
+    href: '/projects/hazar-how-to-be',
+  },
+  {
     id: 'logofolio',
     title: 'Logofolio',
     client: null,

@@ -188,6 +188,16 @@ export type Manifest = {
   noRounding?: boolean
   /** Remove gaps between all consecutive media blocks. */
   noBlockGaps?: boolean
+  /**
+   * Consecutive banners touch, with zero space between them. Unlike
+   * noBlockGaps (kept on older manifests but superseded by the site-wide
+   * --media-gap), this is honoured — opt in per project.
+   */
+  flushBanners?: boolean
+  /** One line under the title, e.g. "Brand Identity & Creative Direction". */
+  subtitle?: string
+  /** Colour band behind the title and intro text, down to the first banner (hex, e.g. #EFD6CE). */
+  background?: string
   /** Suppress the page's own title/summary/dl masthead — for a project
    *  that opens on a `hero` block instead. */
   noMasthead?: boolean

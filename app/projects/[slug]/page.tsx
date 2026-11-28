@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -27,13 +28,21 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const manifest = getManifest(slug)
   if (!manifest) return {}
 
+  // No summary (a project that opens on its own intro text): describe the
+  // page with the first paragraph of that text instead.
+  const firstText = manifest.blocks.find((b) => b.type === 'text')
+  const description =
+    manifest.summary ??
+    (firstText?.type === 'text' ? firstText.body.split(/\n\s*\n/).slice(0, 2).join(' ') : undefined) ??
+    manifest.subtitle
+
   return {
     title: manifest.title,
-    description: manifest.summary,
+    description,
     alternates: { canonical: `/projects/${slug}` },
     openGraph: {
       title: manifest.title,
-      description: manifest.summary,
+      description,
       type: 'article',
     },
   }
@@ -56,6 +65,26 @@ export default async function ManifestProjectPage({ params }: Params) {
     .find((p) => p.href === `/projects/${slug}`)
     ?.categories.includes('art') ?? false
   const dark = manifest.invert || manifest.theme === 'dark' || isArtSection
+
+  // A project's own colour paints one band only: from the top of the page,
+  // behind the title and intro text, down to where the first banner starts.
+  // The rest of the page keeps the site's white. Only a plain hex value is
+  // accepted. Ink is pinned to the light values so dark mode never sets
+  // white text on the light band.
+  const background =
+    manifest.background && /^#[0-9a-f]{3,8}$/i.test(manifest.background) ? manifest.background : null
+  const bandStyle = background
+    ? ({
+        background,
+        color: '#000000',
+        '--ink': '#000000',
+        '--color-ink': '#000000',
+        '--ink-secondary': '#5c5c5c',
+        '--color-ink-secondary': '#5c5c5c',
+        '--hairline': 'rgba(0, 0, 0, 0.12)',
+        '--color-hairline': 'rgba(0, 0, 0, 0.12)',
+      } as CSSProperties)
+    : undefined
 
   const metaFields = (
     [
@@ -87,6 +116,13 @@ export default async function ManifestProjectPage({ params }: Params) {
     ? manifest.blocks.filter((_, i) => i !== filmIndex)
     : manifest.blocks
 
+  // With a colour band, the opening text blocks sit inside it and the
+  // banners start right at its lower edge.
+  const firstMedia = background ? restBlocks.findIndex((b) => b.type !== 'text') : -1
+  const bandBlocks = firstMedia > 0 ? restBlocks.slice(0, firstMedia) : []
+  const bodyBlocks = firstMedia > 0 ? restBlocks.slice(firstMedia) : restBlocks
+  const topPad = manifest.noMasthead ? '' : leadFilm ? 'pt-[12vh] md:pt-[16vh]' : 'pt-[12vh] md:pt-[24vh]'
+
   const workIndex = workProjects.findIndex((p) => p.href === `/projects/${slug}`)
   const nextProject =
     workIndex >= 0 && workProjects.length > 1
@@ -95,7 +131,7 @@ export default async function ManifestProjectPage({ params }: Params) {
 
   return (
     <article
-      className={`relative ${manifest.noMasthead ? '' : leadFilm ? 'pt-[12vh] md:pt-[16vh]' : 'pt-[12vh] md:pt-[24vh]'}`}
+      className={`relative ${background ? '' : topPad}`}
       style={{ overflowAnchor: 'none' }}
       {...(dark ? { 'data-invert': 'true', 'data-nav': 'dark' } : {})}
     >
@@ -138,6 +174,10 @@ export default async function ManifestProjectPage({ params }: Params) {
         style={wip ? { filter: 'blur(10px)' } : undefined}
         aria-hidden={wip || undefined}
       >
+      <div
+        className={background ? `${topPad} pb-[var(--block-gap-prose-media)]` : undefined}
+        style={bandStyle}
+      >
       {/* ─── Masthead, from the manifest's own fields ─── */}
       {!manifest.noMasthead && (
       <MastheadEntrance>
@@ -146,6 +186,11 @@ export default async function ManifestProjectPage({ params }: Params) {
             <h1 className="t-display-l" {...directionProps(manifest.title)}>
               {manifest.title}
             </h1>
+            {manifest.subtitle && (
+              <p className="t-lede mt-4 md:mt-6" {...directionProps(manifest.subtitle)}>
+                {manifest.subtitle}
+              </p>
+            )}
           </div>
         </Page>
 
@@ -166,6 +211,7 @@ export default async function ManifestProjectPage({ params }: Params) {
             </div>
           )}
 
+          {metaFields.length > 0 && (
           <div data-masthead="meta" className="mt-[clamp(20px,6vw,80px)]">
             <Rule />
             <dl className="grid-page mt-5 gap-y-6">
@@ -181,13 +227,21 @@ export default async function ManifestProjectPage({ params }: Params) {
               ))}
             </dl>
           </div>
+          )}
         </Page>
       </MastheadEntrance>
       )}
 
+      {bandBlocks.length > 0 && (
+        <div className="pt-[var(--block-gap)]">
+          <Blocks slug={slug} blocks={bandBlocks} />
+        </div>
+      )}
+      </div>
+
       {/* ─── The blocks, in manifest order ─── */}
-      <div className="pt-[var(--block-gap)]">
-        <Blocks slug={slug} blocks={restBlocks} noRounding={manifest.noRounding} noBlockGaps={manifest.noBlockGaps} />
+      <div className={bandBlocks.length > 0 ? undefined : 'pt-[var(--block-gap)]'}>
+        <Blocks slug={slug} blocks={bodyBlocks} noRounding={manifest.noRounding} noBlockGaps={manifest.noBlockGaps} flushBanners={manifest.flushBanners} />
       </div>
       </div>
 

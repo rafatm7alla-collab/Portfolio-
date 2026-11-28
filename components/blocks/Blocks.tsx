@@ -38,11 +38,14 @@ export function Blocks({
   blocks,
   noRounding,
   noBlockGaps,
+  flushBanners = false,
 }: {
   slug: string
   blocks: Block[]
   noRounding?: boolean
   noBlockGaps?: boolean
+  /** Media next to media sits flush — zero space between banners. */
+  flushBanners?: boolean
 }) {
   const isMediaBlock = (b: Block | undefined): boolean => {
     if (!b) return false
@@ -96,7 +99,7 @@ export function Blocks({
 
         // Media next to media: one consistent gutter (--media-gap), so
         // stacked frames read as a set without touching.
-        const spacing = isFirst
+        const spacing = isFirst || (flushBanners && bothMedia)
           ? ''
           : bothMedia || effectiveNoGap
             ? 'pt-[var(--media-gap)]'
