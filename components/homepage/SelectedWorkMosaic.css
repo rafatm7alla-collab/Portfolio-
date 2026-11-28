@@ -16,7 +16,8 @@
 .swm-grid {
   display: grid;
   grid-template-columns: repeat(12, 1fr);
-  gap: var(--media-gap);
+  /* Tiles touch: no space between projects (Rafat, 2026-11-28). */
+  gap: 0;
 }
 
 /* Rhythm: full · pair · full · pair · full · pair.
@@ -88,8 +89,8 @@
   color: #fff;
   text-decoration: none;
   isolation: isolate;
-  /* Same corner radius as the homepage banner. */
-  border-radius: clamp(20px, 2.4vw, 32px);
+  /* Sharp corners. Only the hero banner above keeps its rounded frame. */
+  border-radius: 0;
 }
 
 .swm-tile--placeholder {
