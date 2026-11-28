@@ -8,7 +8,7 @@
   padding-top: clamp(88px, 12vh, 128px);
   padding-bottom: clamp(64px, 10vh, 128px);
 }
-.gl-tbc { background: var(--gl-tbc); color: inherit; padding: 0 0.2em; border-radius: 3px; }
+.gl-tbc { background: var(--gl-tbc); color: inherit; padding: 0 0.2em; border-radius: 0; }
 .gl-anchor { scroll-margin-top: 96px; }
 
 /* ── chapters & sections: numbered titles in one column ── */

@@ -150,7 +150,7 @@
   }
 
   /* Smaller corners on mobile */
-  .rounded-2xl { border-radius: 8px; }
+  .rounded-2xl { border-radius: 0; }
 
   /* Contained blocks: fill the screen on mobile instead of 75vw */
   .mx-auto[style*="vw"] {
@@ -833,7 +833,7 @@ html.lenis body {
    translucent rectangle. */
 .contact-glass {
   position: relative;
-  border-radius: 24px;
+  border-radius: 0;
   background: linear-gradient(
     180deg,
     rgba(255, 255, 255, 0.11) 0%,
@@ -871,7 +871,7 @@ html.lenis body {
 .contact-plasma-card {
   position: relative;
   overflow: hidden;
-  border-radius: 24px;
+  border-radius: 0;
   background: #0a0a0c;
   box-shadow:
     0 30px 70px -20px rgba(0,0,0,0.4),
@@ -933,7 +933,7 @@ html[data-theme="dark"] body {
 }
 .cb-panel {
   position: relative; overflow: hidden; isolation: isolate;
-  border-radius: clamp(20px, 2.4vw, 32px);
+  border-radius: 0;
   min-height: clamp(460px, 68vh, 720px);
   background: #e9e9e7; color: #0a0a0a;
 }
@@ -987,7 +987,7 @@ html[data-theme="dark"] .cb-plasma { filter: none; opacity: 0.75; }
 .cb-form-card {
   position: relative;
   border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
-  border-radius: clamp(20px, 2.4vw, 32px);
+  border-radius: 0;
   padding: clamp(24px, 3.6vw, 56px);
   background: var(--paper);
   box-shadow: 0 1px 2px rgba(0,0,0,0.03), 0 18px 48px -24px rgba(0,0,0,0.14);

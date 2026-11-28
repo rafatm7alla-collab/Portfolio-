@@ -34,7 +34,7 @@
 .portfolio-card-image-wrapper {
   width: 100%;
   overflow: hidden;
-  border-radius: clamp(12px, 1.5vw, 24px);
+  border-radius: 0;
   background: #0a0a0a;
 }
 
@@ -137,14 +137,14 @@
   gap: clamp(32px, 5vw, 80px);
   background: #0a0a0a;
   color: #fff;
-  border-radius: clamp(12px, 1.5vw, 24px);
+  border-radius: 0;
   padding: clamp(24px, 4vw, 64px);
 }
 
 .portfolio-card--split .portfolio-card-image-wrapper {
   flex: 1.2;
   aspect-ratio: 4 / 3;
-  border-radius: clamp(8px, 1vw, 16px);
+  border-radius: 0;
 }
 
 .portfolio-split-text {

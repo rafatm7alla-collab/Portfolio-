@@ -47,7 +47,7 @@ export function BlockImage({
     <MediaReveal
       delay={delay}
       immediate={priority}
-      className={`${noRounding ? '' : 'rounded-2xl'} ${className}`}
+      className={className}
       style={{ aspectRatio: ratio }}
     >
       {image.missing ? (

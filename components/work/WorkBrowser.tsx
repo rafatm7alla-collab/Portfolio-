@@ -120,7 +120,7 @@ function CategoryAccordion({
                 <div className="overflow-hidden">
                   {categoryProjects.length > 0 ? (
                     <ul
-                      className="rounded-lg px-5 py-2 md:px-8 md:py-4"
+                      className="px-5 py-2 md:px-8 md:py-4"
                       style={{ background: '#fff', color: '#000' }}
                     >
                       {categoryProjects.map((project, i) => (

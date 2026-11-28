@@ -139,7 +139,7 @@ export function AudioEmbedBlock({
           their chrome. Card stays black/glass; only the controls that
           need to read at a glance (play button, progress) carry orange. */}
       <div
-        className="rounded-2xl border p-6 md:p-8"
+        className="border p-6 md:p-8"
         style={{ borderColor: 'rgba(255,255,255,0.08)', background: '#0a0a0a' }}
       >
         {unsupplied ? (

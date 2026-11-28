@@ -55,7 +55,7 @@ export function ImageVideoPairBlock({
             noRounding={noRounding}
           />
 
-          <MediaReveal className={noRounding ? '' : 'rounded-2xl'} style={{ aspectRatio: '16 / 9' }}>
+          <MediaReveal className="" style={{ aspectRatio: '16 / 9' }}>
             {unsupplied ? (
               <div className="flex h-full w-full items-center justify-center bg-[#0a0a0a]">
                 <div className="px-6 text-center">

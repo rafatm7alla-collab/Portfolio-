@@ -73,7 +73,7 @@ export function LocalVideoBlock({
         // the text's left and right edges (see globals.css).
         className="page"
       >
-        <MediaReveal className={noRounding ? '' : 'rounded-2xl'} style={{ aspectRatio: aspect }}>
+        <MediaReveal className="" style={{ aspectRatio: aspect }}>
           {missing ? (
             <div className="flex h-full w-full items-center justify-center bg-[#0a0a0a]">
               <Micro as="p" className="px-4 text-center text-white/60">

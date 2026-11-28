@@ -30,7 +30,7 @@ const ease = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 
 /* ─── Geometry (stage px, from the original) ─────────────────────── */
 const CARD_W = 400
 const CARD_H = 520
-const CARD_R = 32
+const CARD_R = 0 // sharp corners site-wide; only the homepage hero is rounded
 const TEX = 2.4
 const COLS = 96
 const ROWS = 28

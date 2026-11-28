@@ -103,7 +103,7 @@
   width: clamp(100px, 18vw, 240px);
   aspect-ratio: 16 / 10;
   overflow: hidden;
-  border-radius: clamp(4px, 0.5vw, 8px);
+  border-radius: 0;
   background: #1a1a1a;
 }
 
@@ -212,7 +212,7 @@
   flex-direction: column;
   text-decoration: none;
   color: inherit;
-  border-radius: clamp(6px, 0.8vw, 12px);
+  border-radius: 0;
   overflow: hidden;
 }
 
@@ -221,7 +221,7 @@
   aspect-ratio: 4 / 3;
   overflow: hidden;
   background: #1a1a1a;
-  border-radius: clamp(6px, 0.8vw, 12px);
+  border-radius: 0;
 }
 
 .wbd-project-card-img {

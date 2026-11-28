@@ -19,10 +19,10 @@ export function HeroBlock({
   subtitle?: string
 }) {
   return (
-    // Opening image framed in the page column with the same rounded
-    // corners as the homepage banner; title set over its lower edge.
+    // Opening image framed in the page column, sharp corners (only the
+    // homepage hero is rounded); title set over its lower edge.
     <div className="page">
-      <div className="relative overflow-hidden" style={{ borderRadius: 'clamp(20px, 2.4vw, 32px)' }}>
+      <div className="relative overflow-hidden">
         <BlockImage
           image={image}
           sizes="(max-width: 768px) 100vw, 92vw"
