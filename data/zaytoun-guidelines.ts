@@ -358,8 +358,12 @@ export const chapters: GuideChapter[] = [
               { id: '08.1-A', title: 'Stationery suite overview', file: 'stationery-overview.jpg' },
               { id: '08.1-B', title: 'Business card — front and back', file: 'stationery-card.jpg' },
               { id: '08.1-C', title: 'Letterhead', file: 'stationery-letterhead.jpg' },
+              // Book cover, then brochure cover, sit here, between the binder/notebook and the envelope (Rafat, 2026-12-05).
+              { id: '08.1-I', title: 'Book cover', file: 'book-cover.jpg' },
+              { id: '08.2-A', title: 'Brochure cover', file: 'brochure-cover.jpg' },
               { id: '08.1-D', title: 'Envelope', file: 'stationery-envelope.jpg' },
               { id: '08.1-E', title: 'Compliment card', file: 'stationery-compliment.jpg' },
+              { id: '08.1-J', title: 'Pins', file: 'stationery-pins.jpg' },
               { id: '08.1-F', title: 'Presentation folder', file: 'stationery-folder.jpg' },
               { id: '08.1-G', title: 'Notebook', file: 'stationery-notebook.jpg' },
               { id: '08.1-H', title: 'Stationery detail — foil and emboss', file: 'stationery-detail.jpg' },
@@ -374,7 +378,6 @@ export const chapters: GuideChapter[] = [
           {
             kind: 'banners',
             items: [
-              { id: '08.2-A', title: 'Brochure cover', file: 'brochure-cover.jpg' },
               { id: '08.2-B', title: 'Brochure spread 01', file: 'brochure-spread-01.jpg' },
               { id: '08.2-C', title: 'Brochure spread 02', file: 'brochure-spread-02.jpg' },
               { id: '08.2-D', title: 'Brochure spread 03', file: 'brochure-spread-03.jpg' },
