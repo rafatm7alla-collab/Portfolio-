@@ -361,6 +361,7 @@ export const chapters: GuideChapter[] = [
               // Book cover, then brochure cover, sit here, between the binder/notebook and the envelope (Rafat, 2026-12-05).
               { id: '08.1-I', title: 'Book cover', file: 'book-cover.jpg' },
               { id: '08.2-A', title: 'Brochure cover', file: 'brochure-cover.jpg' },
+              { id: '08.1-K', title: 'DL envelope', file: 'stationery-dl-envelope.jpg' },
               { id: '08.1-D', title: 'Envelope', file: 'stationery-envelope.jpg' },
               { id: '08.1-E', title: 'Compliment card', file: 'stationery-compliment.jpg' },
               { id: '08.1-J', title: 'Pins', file: 'stationery-pins.jpg' },
