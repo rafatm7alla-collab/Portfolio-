@@ -366,6 +366,7 @@ export const chapters: GuideChapter[] = [
               { id: '08.1-E', title: 'Compliment card', file: 'stationery-compliment.jpg' },
               { id: '08.1-J', title: 'Pins', file: 'stationery-pins.jpg' },
               { id: '08.1-F', title: 'Presentation folder', file: 'stationery-folder.jpg' },
+              { id: '08.1-M', title: 'Pen and roll', file: 'stationery-pen-roll.jpg' },
               { id: '08.1-G', title: 'Water bottle 2', file: 'stationery-bottle-2.jpg' },
               { id: '08.1-L', title: 'Water bottle 1', file: 'stationery-bottle-1.jpg' },
               { id: '08.1-H', title: 'Stationery detail — foil and emboss', file: 'stationery-detail.jpg' },
