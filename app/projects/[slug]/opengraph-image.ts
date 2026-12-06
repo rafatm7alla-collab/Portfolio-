@@ -46,7 +46,7 @@ export default async function OpengraphImage({ params }: { params: Promise<{ slu
         .flatten({ background: '#ffffff' })
         .jpeg({ quality: 78, mozjpeg: true })
         .toBuffer()
-    : await sharp(readFileSync(join(process.cwd(), 'app', 'opengraph-image.png')))
+    : await sharp(readFileSync(join(process.cwd(), 'app', 'opengraph-image.jpg')))
         .resize(size.width, size.height, { fit: 'cover' })
         .jpeg({ quality: 82, mozjpeg: true })
         .toBuffer()
