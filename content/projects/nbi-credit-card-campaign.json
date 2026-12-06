@@ -35,6 +35,10 @@
     { "type": "text",
       "body": "The story follows three friends gathered around a game of dominoes. As one character becomes increasingly frustrated by unexpected charges and recurring payments, the conversation introduces the NBI Visa credit card as an alternative.\n\nThe film uses familiar Iraqi settings, natural dialogue, and humour to communicate the campaign message in a relatable way." },
 
+    { "type": "fullBleed",
+      "image": "card-banner.jpg",
+      "noParallax": true },
+
     { "type": "sectionHeader",
       "title": "Director's Treatment" },
 
@@ -46,7 +50,6 @@
       "images": [
         "treatment-01.jpg",
         "treatment-02.jpg",
-        "treatment-03.jpg",
         "treatment-04.jpg"
       ] },
 
