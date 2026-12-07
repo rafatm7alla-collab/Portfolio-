@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 }
 
 /** The approved public CV. The button appears once this file exists. */
-const CV_PDF = '/cv/Rafat-Mhalla-CV.pdf'
+const CV_PDF = '/cv/Rafat-Mhalla-CV-2026.pdf'
 
 export default async function AboutPage() {
   const locale = await getLocale()
@@ -81,7 +81,7 @@ export default async function AboutPage() {
               ))}
               <div className="mt-10 flex flex-wrap items-center gap-3">
                 {hasCv && (
-                  <a href={CV_PDF} className="hero-cta hero-cta--solid" target="_blank" rel="noreferrer">
+                  <a href={CV_PDF} download="Rafat Mhalla CV 2026.pdf" className="hero-cta hero-cta--solid">
                     {a.cv} <span aria-hidden="true">↓</span>
                   </a>
                 )}
