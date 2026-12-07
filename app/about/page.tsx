@@ -12,6 +12,7 @@ import { ContactBlock } from '@/components/chrome/ContactBlock'
 import { getLocale } from '@/lib/i18n-server'
 import { localeHref } from '@/lib/i18n'
 import { t } from '@/data/i18n'
+import { GlassLabel } from '@/components/ui/GlassLabel'
 
 export const metadata: Metadata = {
   title: 'About',
@@ -81,12 +82,12 @@ export default async function AboutPage() {
               ))}
               <div className="mt-10 flex flex-wrap items-center gap-3">
                 {hasCv && (
-                  <a href={CV_PDF} download="Rafat Mhalla CV 2026.pdf" className="hero-cta hero-cta--solid">
-                    {a.cv} <span aria-hidden="true">↓</span>
+                  <a href={CV_PDF} download="Rafat Mhalla CV 2026.pdf" className="hero-cta glass-btn">
+                    <GlassLabel>{a.cv}</GlassLabel>
                   </a>
                 )}
-                <Link href={`${localeHref('/contact', locale)}?subject=hiring`} className={hasCv ? 'hero-cta' : 'hero-cta hero-cta--solid'}>
-                  {a.discussRole} <span aria-hidden="true">{d.arrow}</span>
+                <Link href={`${localeHref('/contact', locale)}?subject=hiring`} className="hero-cta glass-btn">
+                  <GlassLabel>{a.discussRole}</GlassLabel>
                 </Link>
               </div>
             </Reveal>

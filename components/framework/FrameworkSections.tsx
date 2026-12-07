@@ -14,7 +14,7 @@ import { localeHref, type Locale } from '@/lib/i18n'
 import { t } from '@/data/i18n'
 import { FrameworkSymbol } from './FrameworkSymbol'
 import { BookingTrigger } from './BookingContext'
-import { Arrow } from '@/components/ui/Arrow'
+import { GlassLabel } from '@/components/ui/GlassLabel'
 
 const stageTitleIn = (locale: Locale) => {
   const st = localStages(locale)
@@ -209,8 +209,8 @@ export async function FinalCtaSection() {
         </p>
       </Reveal>
       <Reveal delay={240} className="fw-final-actions">
-        <BookingTrigger className="fw-btn">
-          {x.book} <Arrow direction="up-right" />
+        <BookingTrigger className="fw-btn glass-btn">
+          <GlassLabel>{x.book}</GlassLabel>
         </BookingTrigger>
       </Reveal>
     </section>

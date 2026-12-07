@@ -5,6 +5,7 @@ import { profile } from '@/data/profile'
 import { Meta, Micro } from '@/components/type/Type'
 import { useLocale } from '@/components/i18n/LocaleProvider'
 import { t } from '@/data/i18n'
+import { GlassLabel } from '@/components/ui/GlassLabel'
 
 type Status = 'idle' | 'sending' | 'sent' | 'error'
 
@@ -164,9 +165,9 @@ export function ContactForm({ defaultSubject = '' }: { defaultSubject?: string }
         <button
           type="submit"
           disabled={status === 'sending'}
-          className="t-meta w-full border border-current bg-[color:var(--ink)] px-10 py-5 text-[color:var(--paper)] transition-opacity duration-300 hover:opacity-85 disabled:opacity-40 md:w-auto"
+          className="contact-submit glass-btn t-meta w-full md:w-auto"
         >
-          {status === 'sending' ? f.sending : f.send}
+          <GlassLabel>{status === 'sending' ? f.sending : f.send}</GlassLabel>
         </button>
 
         {status === 'error' && error && (

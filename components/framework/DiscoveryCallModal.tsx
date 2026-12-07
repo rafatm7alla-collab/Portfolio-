@@ -10,6 +10,7 @@ import {
   type Slot,
 } from '@/lib/booking/availability'
 import { useLocale } from '@/components/i18n/LocaleProvider'
+import { GlassLabel } from '@/components/ui/GlassLabel'
 import { frameworkText, optionLabel, type FrameworkText } from '@/data/framework-i18n'
 
 /**
@@ -306,8 +307,8 @@ export function DiscoveryCallModal({ model, onClose }: { model?: string; onClose
                 {x.confirmNote(form.email.trim())}
               </p>
               <div className="fwm-actions">
-                <button type="button" className="fw-btn" onClick={requestClose}>
-                  {x.backToSite}
+                <button type="button" className="fw-btn glass-btn" onClick={requestClose}>
+                  <GlassLabel>{x.backToSite}</GlassLabel>
                 </button>
               </div>
             </div>
@@ -338,8 +339,8 @@ export function DiscoveryCallModal({ model, onClose }: { model?: string; onClose
               ) : (
                 <span />
               )}
-              <button type="button" className="fw-btn" onClick={next} disabled={sending} aria-busy={sending || undefined}>
-                {step === 2 ? (sending ? x.sending : x.confirm) : x.next}
+              <button type="button" className="fw-btn glass-btn" onClick={next} disabled={sending} aria-busy={sending || undefined}>
+                <GlassLabel>{step === 2 ? (sending ? x.sending : x.confirm) : x.next}</GlassLabel>
               </button>
             </div>
           )}

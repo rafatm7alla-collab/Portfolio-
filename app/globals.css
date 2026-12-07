@@ -652,10 +652,9 @@ html.theme-ready [data-invert] {
   transition: fill 0.2s ease, stroke 0.2s ease;
 }
 
-.float-action:hover svg {
-  fill: #fff;
-  stroke: #fff;
-}
+/* line icons (email) recolour their stroke, solid ones (WhatsApp) their fill */
+.float-action:hover svg[fill='none'] { stroke: #fff; }
+.float-action:hover svg[stroke='none'] { fill: #fff; }
 
 .float-action__label {
   font-size: 12.5px;
@@ -675,6 +674,58 @@ html.theme-ready [data-invert] {
   background: #222;
   flex-shrink: 0;
 }
+
+/* Glass, as on the site's buttons (GLASS, shared recipe): when the
+   tray opens, the trigger and tray turn to black glass and one
+   reflection sweeps across the tray; pressing Email / WhatsApp
+   flashes that action to white glass with black text. */
+.float-trigger,
+.float-tray { isolation: isolate; }
+.float-tray { position: relative; }
+.float-trigger::before,
+.float-tray::before,
+.float-tray::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.float-trigger::before,
+.float-tray::before {
+  background: var(--glass-black);
+  box-shadow: var(--glass-black-rim);
+  opacity: 0;
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+.float-tray::after {
+  background: var(--glass-sheen);
+  transform: translateX(-100%);
+}
+.float-contact:hover .float-trigger::before,
+.float-contact:hover .float-tray::before { opacity: 1; }
+.float-contact:hover .float-tray::after {
+  transform: translateX(100%);
+  transition: transform var(--dur-slow) var(--ease-soft) 120ms;
+}
+.float-action { position: relative; isolation: isolate; }
+.float-action::after {
+  content: '';
+  position: absolute;
+  inset: 4px 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--glass-white);
+  box-shadow: var(--glass-white-rim);
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease-out);
+  pointer-events: none;
+}
+.float-action:active::after { opacity: 1; }
+.float-action:active .float-action__label { color: #0b0b0b; }
+.float-action:active svg[fill='none'] { stroke: #0b0b0b; }
+.float-action:active svg[stroke='none'] { fill: #0b0b0b; }
 
 @media (max-width: 768px) {
   .float-contact {
@@ -699,6 +750,7 @@ html.theme-ready [data-invert] {
   .float-action svg {
     transition: none;
   }
+  .float-tray::after { display: none; }
 }
 
 /* ─── HIGHLIGHT ACCENT ────────────────────────────────────────────
@@ -740,31 +792,136 @@ html.theme-ready [data-invert] {
 }
 
 /* ─── HERO CTAs ────────────────────────────────────────────────────
-   The two ways on from the homepage hero. Solid ink for the work link,
-   an outline for contact. Both sit on the page, never on the moving
-   banner, so their contrast never changes. */
+   The two ways on from the homepage hero (and About): glass buttons.
+   They sit on the page, never on the moving banner, so their
+   contrast never changes. */
 .hero-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5em;
-  min-height: 44px;
-  padding: 0 clamp(18px, 1.6vw, 24px);
-  border: 1px solid var(--ink);
-  border-radius: 999px;
-  color: var(--ink);
+  --gb-h: 44px;
+  --gb-px: clamp(18px, 1.6vw, 24px);
   font-size: 14px;
   letter-spacing: 0.01em;
+}
+
+/* contact form submit */
+.contact-submit { --gb-h: 58px; --gb-px: 40px; }
+
+/* ─── GLASS (shared recipe) ────────────────────────────────────────
+   The black-glass gloss, the white-glass press and the reflection
+   sweep. Used by the glass buttons below and the floating contact. */
+:root {
+  --glass-black:
+    linear-gradient(180deg,
+      rgba(255, 255, 255, 0.2) 0%,
+      rgba(255, 255, 255, 0.07) 46%,
+      rgba(255, 255, 255, 0) 54%,
+      rgba(255, 255, 255, 0.06) 100%);
+  --glass-black-rim:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.1),
+    inset 0 0 14px rgba(255, 255, 255, 0.05);
+  --glass-white: linear-gradient(180deg, #ffffff 0%, #f4f4f4 50%, #e8e8e8 100%);
+  --glass-white-rim:
+    inset 0 0 0 1px rgba(0, 0, 0, 0.14),
+    inset 0 1px 0 #ffffff,
+    inset 0 -3px 8px rgba(0, 0, 0, 0.06);
+  --glass-sheen:
+    linear-gradient(105deg,
+      rgba(255, 255, 255, 0) 30%,
+      rgba(255, 255, 255, 0.16) 50%,
+      rgba(255, 255, 255, 0) 70%);
+}
+
+/* ─── GLASS BUTTON ─────────────────────────────────────────────────
+   Every CTA (components/ui/GlassLabel.tsx + GlassPress.tsx).
+   Rest   — a black rounded pill, white text.
+   Hover  — black glass: a gloss on the top half, a rim of light, and
+            one reflection sweeping across.
+   Click  — white glass, black text; a link to another page waits a
+            beat (GlassPress) so the flash is seen.
+   Transform / opacity / colour only. */
+.glass-btn {
+  --gb-ink: #0b0b0b;
+  --gb-h: 44px;
+  --gb-px: 22px;
+  --gb-sign: 1;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--gb-h);
+  padding: 0 var(--gb-px);
+  border: 0;
+  border-radius: 999px;
+  background: var(--gb-ink);
+  color: #fff;
   text-decoration: none;
   white-space: nowrap;
-  transition: opacity 240ms var(--ease-editorial, cubic-bezier(0.4, 0, 0.2, 1));
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: color var(--dur-fast) var(--ease-out);
 }
-.hero-cta--solid {
-  background: var(--ink);
-  color: var(--paper);
+[dir='rtl'] .glass-btn { --gb-sign: -1; }
+html[data-theme='dark'] .glass-btn { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18); }
+.glass-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.glass-btn:disabled { opacity: 0.4; cursor: progress; }
+
+/* black glass (hover) and white glass (pressed) sit under the label */
+.glass-btn::before,
+.glass-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
 }
-.hero-cta:hover,
-.hero-cta:focus-visible { opacity: 0.75; }
-.hero-cta:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.glass-btn::before {
+  background: var(--glass-black);
+  box-shadow: var(--glass-black-rim);
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+.glass-btn::after {
+  background: var(--glass-white);
+  box-shadow: var(--glass-white-rim);
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+.glass-btn__sheen {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--glass-sheen);
+  transform: translateX(calc(var(--gb-sign) * -100%));
+}
+.glass-btn__label { position: relative; }
+
+/* hover (mouse) and keyboard focus */
+.glass-btn:focus-visible:not(.is-pressed)::before { opacity: 1; }
+.glass-btn:focus-visible:not(.is-pressed) .glass-btn__sheen {
+  transform: translateX(calc(var(--gb-sign) * 100%));
+  transition: transform var(--dur-slow) var(--ease-soft) 60ms;
+}
+@media (hover: hover) and (pointer: fine) {
+  .glass-btn:hover:not(:disabled):not(.is-pressed)::before { opacity: 1; }
+  .glass-btn:hover:not(:disabled):not(.is-pressed) .glass-btn__sheen {
+    transform: translateX(calc(var(--gb-sign) * 100%));
+    transition: transform var(--dur-slow) var(--ease-soft) 60ms;
+  }
+}
+
+/* pressed: :active flips the instant the pointer goes down;
+   .is-pressed (GlassPress.tsx) holds it until the page changes */
+.glass-btn:active:not(:disabled),
+.glass-btn.is-pressed { color: var(--gb-ink); }
+.glass-btn:active:not(:disabled)::after,
+.glass-btn.is-pressed::after { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-btn__sheen { display: none; }
+}
 
 #selected-work { scroll-margin-top: 72px; }
 

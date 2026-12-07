@@ -11,6 +11,7 @@ import { ShaderBackground } from '@/components/ui/plasma-shader'
 import { useLocale } from '@/components/i18n/LocaleProvider'
 import { localeHref } from '@/lib/i18n'
 import { t } from '@/data/i18n'
+import { GlassLabel } from '@/components/ui/GlassLabel'
 
 /** DRAFT — flip to false to restore the solid-black banner. */
 const SHADER_HERO = true
@@ -256,11 +257,11 @@ export function HeroBanner({ hasLogo }: { hasLogo: boolean }) {
               ref={ledeMetaRef}
               className="col-span-4 flex flex-wrap items-center gap-3 md:col-span-3 md:col-start-6 md:justify-end lg:col-span-6 lg:col-start-7"
             >
-              <a href="#selected-work" className="hero-cta hero-cta--solid">
-                {d.ctaWork} <span aria-hidden="true">↓</span>
+              <a href="#selected-work" className="hero-cta glass-btn">
+                <GlassLabel>{d.ctaWork}</GlassLabel>
               </a>
-              <Link href={localeHref('/contact', locale)} className="hero-cta">
-                {d.ctaContact}
+              <Link href={localeHref('/contact', locale)} className="hero-cta glass-btn">
+                <GlassLabel>{d.ctaContact}</GlassLabel>
               </Link>
             </div>
           </div>
