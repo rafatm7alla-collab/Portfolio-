@@ -164,41 +164,46 @@
       "noGap": true
     },
     {
-      "type": "fullBleed",
-      "image": "lx-18-mountain-road.jpg",
-      "size": "contained",
-      "widthPercent": 70,
-      "noGap": true
-    },
-    {
-      "type": "fullBleed",
-      "image": "lx-19-yamna-colours.png",
-      "size": "contained",
-      "widthPercent": 70,
-      "noGap": true
-    },
-    {
       "type": "video",
       "file": "end-of-year-campaign-03-wide.mp4",
       "title": "",
       "size": "contained",
       "widthPercent": 70,
       "aspect": "16 / 9",
-      "noGap": true
+      "noGap": true,
+      "flush": true
+    },
+    {
+      "type": "fullBleed",
+      "image": "lx-18-mountain-road.jpg",
+      "size": "contained",
+      "widthPercent": 70,
+      "noGap": true,
+      "flush": true
+    },
+    {
+      "type": "fullBleed",
+      "image": "lx-19-yamna-colours.png",
+      "size": "contained",
+      "widthPercent": 70,
+      "noGap": true,
+      "flush": true
     },
     {
       "type": "fullBleed",
       "image": "lx-20-es-lx-bw.jpg",
       "size": "contained",
       "widthPercent": 70,
-      "noGap": true
+      "noGap": true,
+      "flush": true
     },
     {
       "type": "fullBleed",
       "image": "lx-21-yamna-symbols.jpg",
       "size": "contained",
       "widthPercent": 70,
-      "noGap": true
+      "noGap": true,
+      "flush": true
     },
     {
       "type": "video",
@@ -207,21 +212,24 @@
       "size": "contained",
       "widthPercent": 70,
       "aspect": "10 / 3",
-      "noGap": true
+      "noGap": true,
+      "flush": true
     },
     {
       "type": "fullBleed",
       "image": "lx-22-campaign-artworks.jpg",
       "size": "contained",
       "widthPercent": 70,
-      "noGap": true
+      "noGap": true,
+      "flush": true
     },
     {
       "type": "fullBleed",
       "image": "lx-23-colour-gradient-green-iraq.jpg",
       "size": "contained",
       "widthPercent": 70,
-      "noGap": true
+      "noGap": true,
+      "flush": true
     },
     {
       "type": "credits",

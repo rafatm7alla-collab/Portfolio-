@@ -99,7 +99,9 @@ export function Blocks({
 
         // Media next to media: one consistent gutter (--media-gap), so
         // stacked frames read as a set without touching.
-        const spacing = isFirst || (flushBanners && bothMedia)
+        // `flush`: this block touches the one above, no gutter at all.
+        const flush = 'flush' in block && block.flush && bothMedia
+        const spacing = isFirst || flush || (flushBanners && bothMedia)
           ? ''
           : bothMedia || effectiveNoGap
             ? 'pt-[var(--media-gap)]'

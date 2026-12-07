@@ -34,6 +34,8 @@ export type Block =
       widthPercent?: number
       /** Sits flush against the block above it — no vertical gap. */
       noGap?: boolean
+      /** Touches the block above it: zero space, not even the media gutter. */
+      flush?: boolean
       /** Show the whole image, uncropped: no parallax drift on scroll. */
       noParallax?: boolean
     }
@@ -98,6 +100,8 @@ export type Block =
       widthPercent?: number
       /** Sits flush against the block above it — no vertical gap. */
       noGap?: boolean
+      /** Touches the block above it: zero space, not even the media gutter. */
+      flush?: boolean
     }
   | { type: 'credits'; items: { label: string; value: string }[] }
   /**
