@@ -61,7 +61,11 @@ export function BlockImage({
           sizes={sizes}
           priority={priority}
           loading={priority ? undefined : 'lazy'}
-          quality={90}
+          // A soft preview fills the frame at once; the full file sharpens
+          // over it. On a slow connection the banner is never a white box.
+          placeholder={image.blurDataURL ? 'blur' : 'empty'}
+          blurDataURL={image.blurDataURL}
+          quality={85}
           unoptimized={image.unoptimized}
           className="h-full w-full object-cover"
         />

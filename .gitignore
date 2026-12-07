@@ -5,3 +5,6 @@ out
 .DS_Store
 *.tsbuildinfo
 next-env.d.ts
+
+# Blur previews, regenerated before every dev run and build (scripts/make-blur.mjs)
+/lib/blur-data.json

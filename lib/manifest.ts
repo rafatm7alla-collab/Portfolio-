@@ -27,6 +27,22 @@ export type ManifestImage = {
   unoptimized: boolean
   /** The filename as written in the manifest — shown when the file is absent. */
   filename: string
+  /** Tiny blurred preview shown while the full image loads (scripts/make-blur.mjs). */
+  blurDataURL?: string
+}
+
+let blurCache: Record<string, string> | null = null
+/** Previews from lib/blur-data.json, written before each build. None yet → no preview. */
+function blurFor(src: string): string | undefined {
+  if (blurCache === null) {
+    const file = join(process.cwd(), 'lib', 'blur-data.json')
+    try {
+      blurCache = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : {}
+    } catch {
+      blurCache = {}
+    }
+  }
+  return blurCache![src]
 }
 
 export function manifestSlugs(): string[] {
@@ -154,6 +170,7 @@ export function manifestImage(
     missing: false,
     unoptimized: resolved.unoptimized,
     filename,
+    blurDataURL: blurFor(resolved.src),
   }
 }
 

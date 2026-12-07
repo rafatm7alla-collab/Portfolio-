@@ -66,6 +66,23 @@ export function LocalVideoBlock({
     return () => observer.disconnect()
   }, [])
 
+  // Plays only while on screen. Paused off screen, the film stops pulling
+  // data, so the banners further down the page get the connection.
+  useEffect(() => {
+    const el = ref.current
+    const v = videoRef.current
+    if (!mounted || !el || !v || typeof IntersectionObserver === 'undefined') return
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) v.play().catch(() => {})
+        else v.pause()
+      },
+      { threshold: 0.15 },
+    )
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [mounted])
+
   return (
     <figure>
       <div
@@ -88,6 +105,7 @@ export function LocalVideoBlock({
                   src={src}
                   poster={poster}
                   autoPlay
+                  preload="metadata"
                   muted
                   loop
                   playsInline

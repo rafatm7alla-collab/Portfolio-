@@ -71,7 +71,9 @@ export function MediaReveal({
         // replays it and the observer stops costing anything.
         observer.unobserve(entry.target)
       },
-      { rootMargin: '0px 0px -20% 0px', threshold: 0.1 },
+      // Starts as the frame's top edge comes in, not a fifth of the way up
+      // the screen: on a fast scroll the frame is never seen empty.
+      { rootMargin: '0px 0px -5% 0px', threshold: 0.01 },
     )
 
     observer.observe(el)
