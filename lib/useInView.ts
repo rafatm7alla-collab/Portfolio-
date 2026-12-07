@@ -20,8 +20,12 @@ export function useInView<T extends HTMLElement = HTMLDivElement>(
     const el = ref.current
     if (!el) return
 
-    // No observer support, or the element is already past — show immediately.
-    if (typeof IntersectionObserver === 'undefined') {
+    // No observer support, or the page's scripts arrived too late for
+    // fades (the reveal safety net) — show immediately.
+    if (
+      typeof IntersectionObserver === 'undefined' ||
+      document.documentElement.classList.contains('reveal-off')
+    ) {
       setVisible(true)
       return
     }

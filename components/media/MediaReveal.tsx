@@ -48,8 +48,12 @@ export function MediaReveal({
   useEffect(() => {
     if (immediate) return
 
-    // Final state instantly, no animation.
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    // Final state instantly, no animation: reduced motion, or the page's
+    // scripts arrived too late for fades (see the reveal safety net).
+    if (
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      document.documentElement.classList.contains('reveal-off')
+    ) {
       setShown(true)
       return
     }
@@ -98,7 +102,8 @@ export function MediaReveal({
       <div
         // relative + full size so a `fill` image inside still measures
         // against the frame rather than escaping to the page.
-        className="relative h-full w-full"
+        // `media-reveal`: the safety net's handle (globals.css).
+        className="media-reveal relative h-full w-full"
         style={{
           opacity: shown ? 1 : 0,
           transform: shown ? 'scale(1)' : `scale(${SCALE_FROM})`,

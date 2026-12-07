@@ -14,7 +14,7 @@ export function BlockReveal({
   useScrollReveal(ref, { y: 24, duration: 640 })
 
   return (
-    <div ref={ref} className={className}>
+    <div ref={ref} className={`block-reveal ${className}`}>
       {children}
     </div>
   )

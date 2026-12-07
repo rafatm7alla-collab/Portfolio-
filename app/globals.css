@@ -528,6 +528,19 @@ html.theme-ready [data-invert] {
 }
 
 
+/* ─── REVEAL SAFETY NET ───────────────────────────────────────────
+   Set by the boot script in app/layout.tsx when the page's scripts are
+   not running 1.5s in (slow connection, in-app browser): every reveal
+   shows at once, so a page can never look empty. */
+html.reveal-off .reveal,
+html.reveal-off .wbd-stagger,
+html.reveal-off .media-reveal,
+html.reveal-off .block-reveal {
+  opacity: 1 !important;
+  transform: none !important;
+  visibility: visible !important;
+}
+
 /* ─── REDUCED MOTION ──────────────────────────────────────────────
    Not an afterthought. The site must be complete and legible with
    every animation disabled. All three primitives collapse to a

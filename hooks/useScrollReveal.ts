@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, type RefObject } from 'react'
-import { gsap, ScrollTrigger } from '@/lib/gsap'
+import { gsap } from '@/lib/gsap'
 
 type Options = {
   delay?: number
@@ -9,6 +9,19 @@ type Options = {
   duration?: number
 }
 
+/**
+ * Fade + rise as a block scrolls into view, once.
+ *
+ * Two rules so a page can never look empty:
+ * - Never hide what the visitor can already see. A block that is on (or
+ *   above) the screen when the scripts start stays exactly as it is; only
+ *   blocks still below the fold are hidden, to be revealed on arrival.
+ * - The trigger is the browser's own IntersectionObserver, not a measured
+ *   scroll position. Measured positions go stale as images above load and
+ *   the page grows, which left blocks hidden until a scroll back up.
+ * And if the scripts came too late (the reveal safety net, `reveal-off`),
+ * nothing is hidden at all.
+ */
 export function useScrollReveal(
   ref: RefObject<HTMLElement | null>,
   { delay = 0, y = 24, duration = 640 }: Options = {},
@@ -17,22 +30,18 @@ export function useScrollReveal(
     const el = ref.current
     if (!el) return
 
-    const prefersReduced = window.matchMedia(
-      '(prefers-reduced-motion: reduce)',
-    ).matches
-
-    if (prefersReduced) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (document.documentElement.classList.contains('reveal-off')) return
+    if (typeof IntersectionObserver === 'undefined') return
+    if (el.getBoundingClientRect().top < window.innerHeight) return
 
     const isTouch = window.matchMedia('(pointer: coarse)').matches
-    const actualY = isTouch ? 0 : y
+    gsap.set(el, { opacity: 0, y: isTouch ? 0 : y })
 
-    gsap.set(el, { opacity: 0, y: actualY })
-
-    const trigger = ScrollTrigger.create({
-      trigger: el,
-      start: 'top 85%',
-      once: true,
-      onEnter: () => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return
+        observer.disconnect()
         gsap.to(el, {
           opacity: 1,
           y: 0,
@@ -42,10 +51,15 @@ export function useScrollReveal(
           clearProps: 'transform',
         })
       },
-    })
+      // ~15% into the viewport, matching the motion rules
+      { rootMargin: '0px 0px -15% 0px', threshold: 0 },
+    )
+    observer.observe(el)
 
     return () => {
-      trigger.kill()
+      observer.disconnect()
+      gsap.killTweensOf(el)
+      gsap.set(el, { clearProps: 'opacity,transform' })
     }
   }, [ref, delay, y, duration])
 }

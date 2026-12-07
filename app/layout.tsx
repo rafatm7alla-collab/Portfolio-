@@ -26,6 +26,7 @@ import { dirOf } from '@/lib/i18n'
 import { LocaleProvider } from '@/components/i18n/LocaleProvider'
 import { arabicFontClasses } from '@/lib/arabicFonts'
 import { GlassPress } from '@/components/ui/GlassPress'
+import { RevealGate } from '@/components/RevealGate'
 
 /** The title used for the browser tab and link previews (WhatsApp etc.). */
 const SHARE_TITLE = `${profile.name} — Creative Director`
@@ -81,6 +82,15 @@ const themeBootScript = `
     var theme = (saved === 'light' || saved === 'dark') ? saved : 'light';
     document.documentElement.setAttribute('data-theme', theme);
   } catch (e) {}
+  // REVEAL SAFETY NET. Content fades in as it scrolls into view, which
+  // needs the page's JavaScript. On a slow connection (or an in-app
+  // browser) that can take seconds, and the page reads as empty. If the
+  // scripts are not running within 1.5s, give up on the fades for this
+  // visit and show everything (globals.css, html.reveal-off).
+  setTimeout(function () {
+    var h = document.documentElement;
+    if (!h.classList.contains('reveal-ready')) h.classList.add('reveal-off');
+  }, 1500);
 `
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
@@ -95,7 +105,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
         <noscript>
-          <style>{`.reveal, .wbd-stagger { opacity: 1 !important; transform: none !important; }`}</style>
+          <style>{`.reveal, .wbd-stagger, .media-reveal { opacity: 1 !important; transform: none !important; }`}</style>
         </noscript>
       </head>
       <body>
@@ -108,6 +118,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <Footer />
           <FloatingContact />
           <GlassPress />
+          <RevealGate />
         </SmoothScroll>
         </LocaleProvider>
       </body>
