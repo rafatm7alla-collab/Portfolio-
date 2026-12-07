@@ -20,7 +20,7 @@ type Status = 'idle' | 'sending' | 'sent' | 'error'
  * endpoint says so plainly and this form surfaces the direct email address —
  * a message is never silently swallowed.
  */
-export function ContactForm() {
+export function ContactForm({ defaultSubject = '' }: { defaultSubject?: string }) {
   const f = t(useLocale()).form
   const arrow = t(useLocale()).arrow
   const [status, setStatus] = useState<Status>('idle')
@@ -121,7 +121,7 @@ export function ContactForm() {
         <select
           id="subject"
           name="subject"
-          defaultValue=""
+          defaultValue={defaultSubject}
           required
           className="mt-4 w-full appearance-none border-0 border-b bg-transparent pb-3 text-[clamp(1rem,1.4vw,1.125rem)] outline-none focus-visible:border-current"
           style={{ borderColor: 'var(--hairline)', borderRadius: 0 }}

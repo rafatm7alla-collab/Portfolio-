@@ -253,6 +253,8 @@ html[data-theme='dark'] .fw-engage-item {
 /* ─── STRATEGY IN ACTION ─────────────────────────────────────── */
 .fw-work { display: grid; gap: clamp(40px, 5vw, 72px) var(--grid-gutter); }
 @media (min-width: 768px) { .fw-work { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Three examples (Toyota, Al Zaytoun, NBI) sit in one row on desktop. */
+@media (min-width: 1024px) { .fw-work { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .fw-work-card { display: block; }
 .fw-work-media {
   position: relative; display: block; overflow: hidden;

@@ -89,10 +89,15 @@ export default async function ManifestProjectPage({ params }: Params) {
   const metaFields = (
     [
       [d.project.client, manifest.client],
+      [d.project.developer, manifest.developer],
+      [d.project.agency, manifest.agency],
       [d.project.role, manifest.role],
+      [d.project.collaborator, manifest.collaborator],
       [d.project.year, manifest.year],
       [d.project.location, manifest.location],
-      [d.project.tags, manifest.tags?.join(' · ')],
+      [d.project.onThisPage, manifest.onThisPage],
+      // A page that says what it holds no longer needs the tag list.
+      [d.project.tags, manifest.onThisPage ? undefined : manifest.tags?.join(' · ')],
     ] as const
   ).filter(([, value]) => Boolean(value))
 

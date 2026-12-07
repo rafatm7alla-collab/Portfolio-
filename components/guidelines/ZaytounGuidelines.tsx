@@ -373,7 +373,7 @@ export function ZaytounGuidelines({ locale = 'en' }: { locale?: Locale }) {
             </Reveal>
             <Reveal delay={80} className="mt-4">
               <p className="t-lede max-w-[60ch] text-white/80">
-                {tx('Brand Guidelines — Where contemporary design meets heritage')}
+                {tx('A visual identity and sales brochure for a residential development in Baghdad’s Green Zone.')}
               </p>
             </Reveal>
           </div>

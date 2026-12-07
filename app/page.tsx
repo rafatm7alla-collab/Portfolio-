@@ -42,7 +42,7 @@ export default async function Home() {
 function SelectedWork({ locale }: { locale: Locale }) {
   const d = t(locale).home
   return (
-    <section aria-labelledby="selected-work">
+    <section id="selected-work" aria-label={d.selectedBold + ' ' + d.selectedLight}>
       <div className="sw-header-stack-wrapper">
         <div className="sw-header-sticky">
           <Page>

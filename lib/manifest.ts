@@ -84,7 +84,7 @@ const AR_DIR = join(CONTENT_DIR, 'ar')
 const TEXT_KEYS = new Set([
   'summary', 'role', 'location', 'tags', 'subtitle', 'body', 'heading', 'list',
   'caption', 'captions', 'text', 'label', 'value', 'description', 'name',
-  'subheadline', 'descriptor', 'intro', 'title',
+  'subheadline', 'descriptor', 'intro', 'title', 'onThisPage',
 ])
 
 function phraseList(name: string): Record<string, string> {

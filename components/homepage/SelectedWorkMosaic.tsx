@@ -22,152 +22,152 @@ import type { Project } from '@/types/project'
 import { ShaderBackground } from '@/components/ui/plasma-shader'
 import './SelectedWorkMosaic.css'
 
-const manifestHrefs: Record<string, string> = {
-  'toyota-crown': '/projects/toyota-crown-launch',
-  'dubairaq': '/projects/dubiraq',
-  'lexus-lx-2024': '/projects/lexus-lx-launch',
-  'al-zaytoun-terraces': '/projects/al-zaytoun-terraces',
-  'vision-house': '/projects/vision-house',
-  'land-rover-kurdistan': '/projects/land-rover-kurdistan',
-  'praline': '/projects/praline',
-}
-
-function projectHref(slug: string): string {
-  return manifestHrefs[slug] ?? `/work/${slug}`
-}
-
 /**
- * Art-directed layout, keyed by slug. Each project gets an intentional
- * named slot; the CSS drives all sizing per breakpoint.
- * Fallback slot 'praline' for anything unknown.
+ * The six selected projects, in this order (Portfolio update, 2026-12).
+ * Each tile carries its own English and Arabic card copy, so the cards
+ * read in the visitor's language. Vision House and Praline stay on the
+ * Projects page; they are no longer featured here.
+ *
+ * Rhythm on every breakpoint: full · full · pair · full · pair.
+ * The slot names drive sizing in SelectedWorkMosaic.css.
  */
-const slotBySlug: Record<string, string> = {
-  'toyota-crown': 'toyota',
-  'dubairaq': 'dubairaq',
-  'lexus-lx-2024': 'lexus',
-  'vision-house': 'vision',
-  'al-zaytoun-terraces': 'zaytoun',
-  'praline': 'praline',
-  'land-rover-kurdistan': 'landrover',
-}
-
-/**
- * Reading order — drives DOM order on desktop AND mobile.
- * Rhythm: full · pair · full · pair · full · pair.
- */
-const slotOrder = [
-  'toyota-crown',
-  'dubairaq',
-  'lexus-lx-2024',
-  'al-zaytoun-terraces',
-  'vision-house',
-  'praline',
-  'land-rover-kurdistan',
-]
-
-/**
- * Manual tiles appended after Land Rover — projects that live outside
- * the main `projects` data pipeline (e.g. manifest-only case studies).
- * Each entry becomes a paired tile in the final row.
- */
-type ManualTileData = {
+type Card = { title: string; category: string; description: string }
+type SelectedTile = {
   slot: string
   href: string
-  title: string
-  category: string
-  description: string
-  image: { src: string; alt: string }
+  image: string
+  en: Card
+  ar: Card
 }
 
-const manualTiles: ManualTileData[] = [
+const SELECTED: SelectedTile[] = [
+  {
+    slot: 'toyota',
+    href: '/projects/toyota-crown-launch',
+    image: '/work/toyota-crown/hero.jpg',
+    en: {
+      title: 'Toyota Crown — Launch Campaign',
+      category: 'Campaign',
+      description: 'Relaunching the Crown in Iraq through the memories of generations.',
+    },
+    ar: {
+      title: 'تويوتا كراون — حملة الإطلاق',
+      category: 'حملة إعلانية',
+      description: 'إعادة تقديم كراون في العراق من خلال ذكريات توارثتها الأجيال.',
+    },
+  },
+  {
+    slot: 'zaytoun',
+    href: '/projects/al-zaytoun-terraces',
+    image: '/work/al-zaytoun-terraces/Hero.jpg',
+    en: {
+      title: 'Al Zaytoun Terraces — Brand Identity',
+      category: 'Brand Identity',
+      description: 'A visual identity and sales brochure for a residential development in Baghdad’s Green Zone.',
+    },
+    ar: {
+      title: 'تراسات الزيتون — الهوية البصرية',
+      category: 'هوية بصرية',
+      description: 'هوية بصرية وكتيّب مبيعات لمشروع سكني في المنطقة الخضراء ببغداد.',
+    },
+  },
   {
     slot: 'placeholder-a',
     href: '/projects/nbi-credit-card-campaign',
-    title: 'NBI — Credit Card Campaign',
-    category: 'TVC',
-    description:
-      "A National Bank of Iraq credit card TV commercial creatively directed at Vision House.",
-    image: {
-      src: '/projects/nbi-credit-card-campaign/cover.jpg',
-      alt: 'NBI — Credit Card Campaign',
+    image: '/projects/nbi-credit-card-campaign/cover.jpg',
+    en: {
+      title: 'National Bank of Iraq — Credit Card Campaign',
+      category: 'TVC',
+      description: 'A domino game turns a familiar financial frustration into a TV spot.',
+    },
+    ar: {
+      title: 'المصرف الأهلي العراقي — حملة البطاقة الائتمانية',
+      category: 'إعلان تلفزيوني',
+      description: 'لعبة دومينو تحوّل موقفاً مالياً مألوفاً إلى إعلان تلفزيوني.',
+    },
+  },
+  {
+    slot: 'lexus',
+    href: '/projects/lexus-lx-launch',
+    image: '/work/lexus-lx-2024/cover.jpg',
+    en: {
+      title: 'Lexus Iraq — LX 2024 Launch',
+      category: 'Campaign',
+      description: 'Two campaigns for hybrid performance and an offer exclusive to Lexus Iraq.',
+    },
+    ar: {
+      title: 'لكزس العراق — إطلاق LX 2024',
+      category: 'حملة إعلانية',
+      description: 'حملتان لأداء الهايبرد وعرض حصري لدى لكزس العراق.',
+    },
+  },
+  {
+    slot: 'landrover',
+    href: '/projects/land-rover-kurdistan',
+    image: '/work/land-rover-kurdistan/cover.jpg',
+    en: {
+      title: 'Land Rover — Iraqi Kurdistan',
+      category: 'Art Direction',
+      description: 'A multi-location shoot across the region’s mountain roads and historic sites.',
+    },
+    ar: {
+      title: 'لاند روفر — إقليم كردستان العراق',
+      category: 'إدارة فنية',
+      description: 'تصوير في مواقع متعددة بين الطرق الجبلية والمعالم التاريخية في الإقليم.',
+    },
+  },
+  {
+    slot: 'dubairaq',
+    href: '/projects/dubiraq',
+    image: '/work/dubairaq/COVER.jpg',
+    en: {
+      title: 'DUBIRAQ — Brand Identity',
+      category: 'Brand Identity',
+      description: 'A real estate identity connecting Dubai and Iraq through a single typographic idea.',
+    },
+    ar: {
+      title: 'DUBIRAQ — الهوية البصرية',
+      category: 'هوية بصرية',
+      description: 'هوية لشركة عقارية تربط دبي والعراق من خلال فكرة طباعية واحدة.',
     },
   },
 ]
 
-const PLACEHOLDER_SLOTS = ['placeholder-b'] as const
+const ALL_WORK_SLOT = 'placeholder-b'
 
-function Tile({ project }: { project: Project }) {
-  const slot = slotBySlug[project.slug] ?? 'praline'
+function SelectedTileLink({ tile }: { tile: SelectedTile }) {
   const locale = useLocale()
-  const img = project.hero.image
-  const category = project.category ?? 'Project'
-
+  const c = locale === 'ar' ? tile.ar : tile.en
+  const dir = locale === 'ar' ? 'rtl' : 'ltr'
   return (
     <Link
-      href={localeHref(projectHref(project.slug), locale)}
+      href={localeHref(tile.href, locale)}
       className="swm-tile"
-      data-slot={slot}
-      aria-label={`${project.title} — ${category}`}
-    >
-      <div className="swm-image-wrap">
-        {img?.src && (
-          <NextImage
-            src={img.src}
-            alt={img.alt || project.title}
-            fill
-            sizes="(min-width: 1024px) 60vw, (min-width: 640px) 50vw, 100vw"
-            quality={85}
-            className="swm-image"
-          />
-        )}
-      </div>
-
-      <div className="swm-overlay" aria-hidden="true" />
-
-      <div className="swm-info">
-        <div className="swm-info-category">{category}</div>
-        <h3 className="swm-info-title">{project.title}</h3>
-        {project.shortDescription && (
-          <p className="swm-info-desc">{project.shortDescription}</p>
-        )}
-      </div>
-
-      <div className="swm-mobile-caption">
-        <p className="swm-mobile-title">{project.title}</p>
-        <p className="swm-mobile-category">{category}</p>
-      </div>
-    </Link>
-  )
-}
-
-function ManualTile({ data }: { data: ManualTileData }) {
-  const locale = useLocale()
-  return (
-    <Link
-      href={localeHref(data.href, locale)}
-      className="swm-tile"
-      data-slot={data.slot}
-      aria-label={`${data.title} — ${data.category}`}
+      data-slot={tile.slot}
+      aria-label={`${c.title} — ${c.category}`}
     >
       <div className="swm-image-wrap">
         <NextImage
-          src={data.image.src}
-          alt={data.image.alt}
+          src={tile.image}
+          alt={c.title}
           fill
-          sizes="(min-width: 1024px) 50vw, 100vw"
+          sizes="(min-width: 1024px) 60vw, (min-width: 640px) 50vw, 100vw"
           quality={85}
           className="swm-image"
         />
       </div>
+
       <div className="swm-overlay" aria-hidden="true" />
-      <div className="swm-info">
-        <div className="swm-info-category">{data.category}</div>
-        <h3 className="swm-info-title">{data.title}</h3>
-        <p className="swm-info-desc">{data.description}</p>
+
+      <div className="swm-info" dir={dir}>
+        <div className="swm-info-category">{c.category}</div>
+        <h3 className="swm-info-title">{c.title}</h3>
+        <p className="swm-info-desc">{c.description}</p>
       </div>
-      <div className="swm-mobile-caption">
-        <p className="swm-mobile-title">{data.title}</p>
-        <p className="swm-mobile-category">{data.category}</p>
+
+      <div className="swm-mobile-caption" dir={dir}>
+        <p className="swm-mobile-title">{c.title}</p>
+        <p className="swm-mobile-category">{c.category}</p>
       </div>
     </Link>
   )
@@ -194,26 +194,15 @@ function AllWorkTile({ slot }: { slot: string }) {
   )
 }
 
-export function SelectedWorkMosaic({ projects }: { projects: Project[] }) {
-  const bySlug = new Map(projects.map((p) => [p.slug, p]))
-  const ordered = slotOrder
-    .map((s) => bySlug.get(s))
-    .filter((p): p is Project => Boolean(p))
-  // Any featured project not in the slot map — append at the end.
-  const extras = projects.filter((p) => !slotOrder.includes(p.slug))
-
+/** `projects` is kept for the old call site; the six tiles above are the list. */
+export function SelectedWorkMosaic(_props: { projects?: Project[] }) {
   return (
     <div className="swm-root" dir="ltr">
       <div className="swm-grid">
-        {[...ordered, ...extras].map((p) => (
-          <Tile key={p.slug} project={p} />
+        {SELECTED.map((tile) => (
+          <SelectedTileLink key={tile.slot} tile={tile} />
         ))}
-        {manualTiles.map((tile) => (
-          <ManualTile key={tile.slot} data={tile} />
-        ))}
-        {PLACEHOLDER_SLOTS.map((slot) => (
-          <AllWorkTile key={slot} slot={slot} />
-        ))}
+        <AllWorkTile slot={ALL_WORK_SLOT} />
       </div>
     </div>
   )

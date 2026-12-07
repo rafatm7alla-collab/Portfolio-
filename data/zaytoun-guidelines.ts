@@ -61,7 +61,7 @@ export const chapters: GuideChapter[] = [
     num: '01',
     title: 'Overview',
     intro:
-      'Al Zaytoon Residences is a luxury residential development in Baghdad’s Green Zone, powered by Mövenpick Hotels & Resorts. This guideline sets out how the brand looks, speaks and behaves, so every touchpoint feels like the same place.',
+      'The brief was to present a contemporary residential development with a clear connection to Baghdad. The Hanging Gardens of Babylon gave the identity a starting point. I carried the direction through the visual identity, brand guidelines and brochure, so the project could speak consistently across its sales materials and brand applications.',
     sections: [
       {
         num: '01.1',
@@ -70,14 +70,14 @@ export const chapters: GuideChapter[] = [
           {
             kind: 'meta',
             rows: [
-              ['Client', 'Al Zaytoon Residences · Powered by Mövenpick Hotels & Resorts'],
-              ['Developer', 'International Free Company (IFC)'],
+              ['Client', 'Al Zaytoon Residences'],
+              ['Developer', 'International Free Company'],
+              ['Role', 'Brand identity and art direction'],
+              ['Year', '2026'],
+              ['On this page', 'Visual identity, guidelines, brochure and applications'],
               ['Architect', 'Manhal Habboubi Architectural Office'],
               ['Location', 'Green Zone, Baghdad, Iraq'],
               ['Sector', 'Real estate · Luxury residential'],
-              ['Scope', 'Brand identity, guidelines, brochure, applications'],
-              ['Role', 'Brand identity & art direction'],
-              ['Year', '2026'],
             ],
           },
           {

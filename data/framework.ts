@@ -157,7 +157,8 @@ export const engagements: {
  * metrics or testimonials are added.
  */
 export const selectedWorkIds = [
-  'vision-house',
+  // Vision House is out while its case study is still "coming soon":
+  // Al Zaytoun carries identity, Toyota carries activation.
   'toyota-crown-launch',
   'al-zaytoun-terraces',
   'nbi-credit-card-campaign',

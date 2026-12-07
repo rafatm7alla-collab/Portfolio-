@@ -164,9 +164,15 @@ export type Manifest = {
   slug: string
   title: string
   client?: string
+  /** Opening facts, shown in the masthead next to client and role. */
+  developer?: string
+  agency?: string
+  collaborator?: string
   role?: string
   year?: string
   location?: string
+  /** What the page shows, e.g. "Film and director’s treatment". */
+  onThisPage?: string
   tags?: string[]
   /** Filename inside /public/projects/{slug}/ */
   cover?: string

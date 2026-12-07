@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
+import Link from 'next/link'
 import { profile } from '@/data/profile'
 import { services } from '@/data/services'
 import { publicAssetExists } from '@/lib/asset'
@@ -9,6 +10,7 @@ import { Reveal } from '@/components/primitives/Reveal'
 import { Meta, Micro, SectionHeader } from '@/components/type/Type'
 import { ContactBlock } from '@/components/chrome/ContactBlock'
 import { getLocale } from '@/lib/i18n-server'
+import { localeHref } from '@/lib/i18n'
 import { t } from '@/data/i18n'
 
 export const metadata: Metadata = {
@@ -17,10 +19,15 @@ export const metadata: Metadata = {
   alternates: { canonical: '/about' },
 }
 
+/** The approved public CV. The button appears once this file exists. */
+const CV_PDF = '/cv/Rafat-Mhalla-CV.pdf'
+
 export default async function AboutPage() {
-  const d = t(await getLocale())
+  const locale = await getLocale()
+  const d = t(locale)
   const a = d.about
   const hasPortrait = publicAssetExists(profile.aboutPortrait.src)
+  const hasCv = publicAssetExists(CV_PDF)
 
   return (
     <>
@@ -72,6 +79,16 @@ export default async function AboutPage() {
                   {paragraph}
                 </p>
               ))}
+              <div className="mt-10 flex flex-wrap items-center gap-3">
+                {hasCv && (
+                  <a href={CV_PDF} className="hero-cta hero-cta--solid" target="_blank" rel="noreferrer">
+                    {a.cv} <span aria-hidden="true">↓</span>
+                  </a>
+                )}
+                <Link href={`${localeHref('/contact', locale)}?subject=hiring`} className={hasCv ? 'hero-cta' : 'hero-cta hero-cta--solid'}>
+                  {a.discussRole} <span aria-hidden="true">{d.arrow}</span>
+                </Link>
+              </div>
             </Reveal>
           </div>
         </Page>

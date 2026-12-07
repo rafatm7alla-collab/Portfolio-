@@ -15,7 +15,7 @@ const LOCATIONS = [
 
 export const profile = {
   name: 'Rafat Mhalla',
-  title: 'Creative Director / Art Director',
+  title: 'Creative Director',
   /** Confirmed in the brief: "more than 12 years of experience" */
   yearsExperience: 12,
 
@@ -97,11 +97,9 @@ export const profile = {
 
   /** PLACEHOLDER — Rafat to supply 80–120 words */
   aboutBody: [
-    "I'm Rafat Mhalla, a Creative Director and Art Director based in Belgrade, Serbia, with over twelve years of experience in branding, visual identity, advertising, campaigns, and digital experiences.",
-    "My work connects strategic thinking with distinctive visual execution. From the first concept to the final production detail, I develop creative ideas and visual systems that give brands a clear identity and a memorable presence.",
-    "Throughout my career, I've collaborated with leading brands across automotive, finance, real estate, hospitality, and consumer industries. I've also led multidisciplinary creative teams across graphic design, motion, and digital production, combining creative direction with hands-on art direction.",
-    "I believe strong creative work comes from a balance of strategic clarity, thoughtful design, and meticulous execution.",
-    "Today, I collaborate with brands, agencies, and creative teams across international markets.",
+    "I’m Rafat Mhalla, a Creative Director based in Belgrade with over 12 years of experience across campaigns, brand identity and digital experiences. My work spans automotive, banking and real estate, including projects for Toyota Iraq, Lexus Iraq, Land Rover and the National Bank of Iraq.",
+    "I’ve led multidisciplinary teams across design, motion and digital production. At Gravity, I led a team of four designers, two motion designers and a web developer. At Newparts, I led creative work across automotive e-commerce, partnering with design, motion, marketing and development teams.",
+    "I work with brands and agencies internationally, bringing creative direction and hands-on art direction to the same brief.",
   ],
 
   /**
@@ -128,7 +126,7 @@ export const profile = {
   availableFor: ['Creative Direction', 'Art Direction', 'Brand Identity', 'Remote collaboration'],
 
   /** The subject options offered in the contact form. */
-  enquiryTypes: ['Commission', 'Collaboration', 'General'],
+  enquiryTypes: ['Commission', 'Collaboration', 'Hiring', 'General'],
 
   /** PLACEHOLDER — real URLs required before launch */
   social: [

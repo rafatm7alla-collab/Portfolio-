@@ -2,12 +2,14 @@
 
 import { useState, useEffect, useRef, useCallback } from 'react'
 import NextImage from 'next/image'
+import Link from 'next/link'
 import { profile } from '@/data/profile'
 import { Page } from '@/components/primitives/Layout'
 import { DisplayStack, Meta, Micro } from '@/components/type/Type'
 import { gsap } from '@/lib/gsap'
 import { ShaderBackground } from '@/components/ui/plasma-shader'
 import { useLocale } from '@/components/i18n/LocaleProvider'
+import { localeHref } from '@/lib/i18n'
 import { t } from '@/data/i18n'
 
 /** DRAFT — flip to false to restore the solid-black banner. */
@@ -15,10 +17,11 @@ const SHADER_HERO = true
 
 export function HeroBanner({ hasLogo }: { hasLogo: boolean }) {
   const [isClicked, setIsClicked] = useState(false)
-  const d = t(useLocale()).hero
+  const locale = useLocale()
+  const d = t(locale).hero
   const [isMobile, setIsMobile] = useState(false)
   const bannerRef = useRef<HTMLDivElement>(null)
-  const subtitleRef = useRef<HTMLDivElement>(null)
+  const subtitleRef = useRef<HTMLParagraphElement>(null)
   const titleRef = useRef<HTMLDivElement>(null)
   const ledeRef = useRef<HTMLDivElement>(null)
   const ledeMetaRef = useRef<HTMLDivElement>(null)
@@ -55,7 +58,7 @@ export function HeroBanner({ hasLogo }: { hasLogo: boolean }) {
 
     const tl = gsap.timeline()
 
-    // Subtitle (Creative Director · Art Director)
+    // Subtitle (Creative Director)
     if (subtitleRef.current) {
       gsap.set(subtitleRef.current, { opacity: 0, y: 30 })
       tl.to(subtitleRef.current, {
@@ -130,13 +133,13 @@ export function HeroBanner({ hasLogo }: { hasLogo: boolean }) {
 
   return (
     <>
-      <div className="page mt-[clamp(96px,14vh,150px)]">
+      <div className="page mt-[clamp(84px,11vh,124px)]">
       <div
         ref={bannerRef}
         onClick={handleClick}
         className="relative overflow-hidden cursor-pointer"
         style={{
-          minHeight: 'clamp(460px, 68vh, 720px)',
+          minHeight: 'clamp(380px, 54vh, 580px)',
           borderRadius: 'clamp(20px, 2.4vw, 32px)',
           isolation: 'isolate',
           background: '#000',
@@ -184,20 +187,6 @@ export function HeroBanner({ hasLogo }: { hasLogo: boolean }) {
               isClicked || SHADER_HERO ? 'transparent' : 'black',
           }}
         >
-          <Page className="absolute inset-x-0 top-0 pt-[clamp(28px,4vh,48px)]">
-            <div ref={subtitleRef}>
-              <Meta
-                as="p"
-                style={{
-                  letterSpacing: '0.18em',
-                  color: ink,
-                }}
-              >
-                {d.role}
-              </Meta>
-            </div>
-          </Page>
-
           <Page>
             <div
               ref={titleRef}
@@ -250,25 +239,29 @@ export function HeroBanner({ hasLogo }: { hasLogo: boolean }) {
       </div>
       </div>
 
-      {/* Lede section below */}
+      {/* Lede section below: the line, where Rafat is, and the two ways
+          on — always in the same place, in solid ink, whatever the banner
+          above is doing. */}
       <div className="pt-[clamp(20px,3vh,36px)]">
         <Page>
-          <div className="grid-page">
-            <div ref={ledeRef} className="col-span-4 md:col-span-5 lg:col-span-5">
+          <div className="grid-page gap-y-6">
+            <div ref={ledeRef} className="col-span-4 md:col-span-5 lg:col-span-6">
+              <p className="t-lede font-bold">{d.role}</p>
               <p className="t-lede">{d.lede}</p>
+              <Micro as="p" secondary className="mt-4">
+                {d.meta}
+              </Micro>
             </div>
             <div
               ref={ledeMetaRef}
-              className="col-span-4 mt-6 md:col-span-3 md:col-start-6 md:mt-0 lg:col-span-4 lg:col-start-9"
+              className="col-span-4 flex flex-wrap items-center gap-3 md:col-span-3 md:col-start-6 md:justify-end lg:col-span-6 lg:col-start-7"
             >
-              <div className="flex items-baseline justify-between md:justify-end md:gap-10">
-                <Micro as="p" secondary>
-                  {d.meta}
-                </Micro>
-                <Micro as="p" secondary>
-                  {d.years(profile.yearsExperience)}
-                </Micro>
-              </div>
+              <a href="#selected-work" className="hero-cta hero-cta--solid">
+                {d.ctaWork} <span aria-hidden="true">↓</span>
+              </a>
+              <Link href={localeHref('/contact', locale)} className="hero-cta">
+                {d.ctaContact}
+              </Link>
             </div>
           </div>
         </Page>

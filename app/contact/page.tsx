@@ -22,9 +22,15 @@ export const metadata: Metadata = {
  * The email address is the headline call to action. Below, on white, the
  * form takes the wide column and the details sit in a sticky sidebar.
  */
-export default async function ContactPage() {
+type Props = { searchParams: Promise<{ subject?: string | string[] }> }
+
+export default async function ContactPage({ searchParams }: Props) {
   const d = t(await getLocale())
   const c = d.contact
+  // /contact?subject=hiring (the About page's "Discuss a role") opens the
+  // form on Hiring, with its own heading. Every other subject stays.
+  const { subject } = await searchParams
+  const hiring = (Array.isArray(subject) ? subject[0] : subject)?.toLowerCase() === 'hiring'
   return (
     <section className="cb pt-[clamp(96px,14vh,150px)] pb-[clamp(80px,12vh,160px)]">
       <Page>
@@ -61,12 +67,12 @@ export default async function ContactPage() {
           <div className="col-span-4 md:col-span-8 lg:col-span-7">
             <Reveal>
               <div className="cb-form-card">
-              <p className="cb-label">{c.formLabel}</p>
+              <p className="cb-label">{hiring ? c.hiringHeadline : c.formLabel}</p>
               <p className="cb-sub mt-3">
-                {c.formSub}
+                {hiring ? c.hiringSub : c.formSub}
               </p>
               <div className="mt-[clamp(32px,5vw,56px)]">
-                <ContactForm />
+                <ContactForm key={hiring ? 'hiring' : 'default'} defaultSubject={hiring ? 'Hiring' : ''} />
               </div>
               </div>
             </Reveal>
