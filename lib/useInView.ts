@@ -30,6 +30,12 @@ export function useInView<T extends HTMLElement = HTMLDivElement>(
       return
     }
 
+    // Triggered by how far the element's TOP has come into the screen, not
+    // by how much of the element is showing. A ratio threshold (15% of the
+    // element) meant a tall block — a 4,888px banner strip — stayed blank
+    // until 733px of it was on screen: a whole phone screen of white.
+    // `threshold` is kept as "fraction of the screen", capped at 10%.
+    const inset = Math.round(Math.min(threshold, 0.1) * 100)
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -37,7 +43,7 @@ export function useInView<T extends HTMLElement = HTMLDivElement>(
           observer.disconnect()
         }
       },
-      { threshold, rootMargin: '0px 0px -5% 0px' },
+      { threshold: 0, rootMargin: `0px 0px -${inset}% 0px` },
     )
 
     observer.observe(el)

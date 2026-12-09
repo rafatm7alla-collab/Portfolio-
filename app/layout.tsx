@@ -85,12 +85,14 @@ const themeBootScript = `
   // REVEAL SAFETY NET. Content fades in as it scrolls into view, which
   // needs the page's JavaScript. On a slow connection (or an in-app
   // browser) that can take seconds, and the page reads as empty. If the
-  // scripts are not running within 1.5s, give up on the fades for this
-  // visit and show everything (globals.css, html.reveal-off).
+  // scripts are not running within 1.5s of the tap on the link, give up
+  // on the fades for this visit and show everything (globals.css,
+  // html.reveal-off). Counted from navigation start, not from when this
+  // line runs: on a slow connection this line itself runs late.
   setTimeout(function () {
     var h = document.documentElement;
     if (!h.classList.contains('reveal-ready')) h.classList.add('reveal-off');
-  }, 1500);
+  }, Math.max(0, 1500 - (window.performance && performance.now ? performance.now() : 0)));
 `
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {

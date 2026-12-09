@@ -51,8 +51,8 @@ export function useScrollReveal(
           clearProps: 'transform',
         })
       },
-      // ~15% into the viewport, matching the motion rules
-      { rootMargin: '0px 0px -15% 0px', threshold: 0 },
+      // top edge ~10% into the screen (by screen, never by block height)
+      { rootMargin: '0px 0px -10% 0px', threshold: 0 },
     )
     observer.observe(el)
 

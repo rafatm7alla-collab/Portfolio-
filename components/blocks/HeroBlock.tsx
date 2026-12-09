@@ -30,16 +30,18 @@ export function HeroBlock({
           priority
           noRounding
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/0 to-black/0" />
-        <div className="absolute inset-x-0 bottom-0 p-[clamp(20px,3.6vw,56px)]">
+        {/* Over the photo from tablet up; on a phone the photo is too short
+            for a two-line title, so the text sits below it instead. */}
+          <div className="absolute inset-0 hidden bg-gradient-to-t from-black/60 via-black/0 to-black/0 md:block" />
+        <div className="pt-6 md:absolute md:inset-x-0 md:bottom-0 md:p-[clamp(20px,3.6vw,56px)]">
           <Reveal>
-            <h1 className="t-display-l text-white" {...directionProps(title)}>
+            <h1 className="t-display-l md:text-white" {...directionProps(title)}>
               {title}
             </h1>
           </Reveal>
           {subtitle && (
             <Reveal delay={80} className="mt-4">
-              <p className="t-lede max-w-[60ch] text-white/80" {...directionProps(subtitle)}>
+              <p className="t-lede max-w-[60ch] text-[color:var(--ink-secondary)] md:text-white/80" {...directionProps(subtitle)}>
                 {subtitle}
               </p>
             </Reveal>
