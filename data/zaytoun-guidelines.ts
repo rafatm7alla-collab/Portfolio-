@@ -378,8 +378,6 @@ export const chapters: GuideChapter[] = [
               { id: '08.1-H', title: 'Stationery detail — foil and emboss', file: 'stationery-detail.jpg' },
               { id: '08.1-R', title: 'Sunset', file: 'stationery-sunset.jpg' },
               { id: '08.1-Q', title: 'Scent at home', file: 'stationery-scent.jpg' },
-              { id: '08.1-T', title: 'Reed diffuser', file: 'stationery-diffuser.jpg' },
-              { id: '08.1-U', title: 'Golden hour at the residence', file: 'stationery-balcony.jpg' },
             ],
           },
         ],
