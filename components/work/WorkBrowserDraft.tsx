@@ -11,6 +11,7 @@ import { Micro } from '@/components/type/Type'
 import { useInView } from '@/lib/useInView'
 import { ShaderBackground } from '@/components/ui/plasma-shader'
 import '@/components/work/WorkBrowserDraft.css'
+import imageLoader, { srcSetFor } from '@/lib/image-loader'
 
 /** Shader now lives on the parent section (see app/work/page.tsx). */
 const SHADER_BG = false
@@ -73,10 +74,12 @@ function Thumbnail({ src, alt }: { src: string | null; alt: string }) {
 
   return (
     <div ref={ref} className="wbd-thumb-wrap" data-revealed={visible}>
-      {/* Plain <img> avoids Next Image optimizer 400s on missing/mismatched files */}
+      {/* Plain <img> (so a missing file falls back cleanly), fed the build-time sizes. */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src={src}
+        src={imageLoader({ src, width: 1080 })}
+        srcSet={srcSetFor(src)}
+        sizes="(max-width: 768px) 100vw, 50vw"
         alt={alt}
         loading="lazy"
         className="wbd-thumb-img"
@@ -121,7 +124,9 @@ function ProjectCard({ project }: { project: WorkProject }) {
         {project.cover && !imgErr ? (
           /* eslint-disable-next-line @next/next/no-img-element */
           <img
-            src={project.cover}
+            src={imageLoader({ src: project.cover, width: 1080 })}
+            srcSet={srcSetFor(project.cover)}
+            sizes="(max-width: 768px) 100vw, 33vw"
             alt={project.title}
             loading="lazy"
             className="wbd-project-card-img"

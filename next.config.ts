@@ -2,8 +2,11 @@ import type { NextConfig } from 'next'
 
 const config: NextConfig = {
   images: {
-    // AVIF first, WebP fallback. Widths tuned to the grid's real render sizes.
-    formats: ['image/avif', 'image/webp'],
+    // Our own sizes, made at build time (scripts/make-images.mjs) — never
+    // Vercel's paid image service, which ran out on 2026-12-12 and left
+    // pages without images ("402 Payment required").
+    loader: 'custom',
+    loaderFile: './lib/image-loader.ts',
     deviceSizes: [375, 640, 828, 1080, 1280, 1600, 1920, 2560, 3200],
     imageSizes: [240, 360, 480, 640, 828],
     qualities: [75, 85, 90],

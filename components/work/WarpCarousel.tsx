@@ -18,6 +18,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
+import imageLoader from '@/lib/image-loader'
 
 export type WarpItem = { title: string; meta: string; href: string; cover: string }
 
@@ -221,7 +222,7 @@ export function WarpCarousel({
     const imgs = items.map((it, i) => {
       const img = new Image()
       img.decoding = 'async'
-      img.src = `/_next/image?url=${encodeURIComponent(it.cover)}&w=828&q=85`
+      img.src = imageLoader({ src: it.cover, width: 828 })
       img.onload = () => {
         drawFace(faces[i], img, it, font)
         dirty[i] = true
