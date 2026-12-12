@@ -373,7 +373,6 @@ export const chapters: GuideChapter[] = [
               { id: '08.1-O', title: 'Paper bags', file: 'stationery-paper-bags.jpg' },
               { id: '08.1-G', title: 'Water bottle 2', file: 'stationery-bottle-2.jpg' },
               { id: '08.1-L', title: 'Water bottle 1', file: 'stationery-bottle-1.jpg' },
-              { id: '08.1-S', title: 'Water bottle on the go', file: 'stationery-notebook.jpg' },
               { id: '08.1-P', title: 'Ez Taltaqi', file: 'stationery-taltaqi.jpg' },
               { id: '08.1-H', title: 'Stationery detail — foil and emboss', file: 'stationery-detail.jpg' },
               { id: '08.1-R', title: 'Sunset', file: 'stationery-sunset.jpg' },
