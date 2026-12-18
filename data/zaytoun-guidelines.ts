@@ -17,6 +17,10 @@ export type Banner = {
   file: string
   /** wide = 2400 × 1350 (16:9), tall = 1200 × 1500 (4:5) */
   shape?: BannerShape
+  /** For a video: a finished frame shown until it plays (and instead of it, with reduced motion). */
+  poster?: string
+  /** For a tall video: the colour of the full-width band it sits on. */
+  ground?: string
 }
 
 export type Swatch = { name: string; hex: string; role: string; group: 'primary' | 'secondary' }
@@ -217,24 +221,27 @@ export const chapters: GuideChapter[] = [
     sections: [
       {
         num: '04.1',
-        title: 'Primary palette',
+        title: 'Colour palette',
         blocks: [
-          { kind: 'swatches', group: 'primary' },
           {
             kind: 'banners',
-            items: [{ id: '04.1', title: 'Primary palette', file: 'colour-primary.jpg' }],
+            // Palette motion replaces the static primary/secondary swatches
+            // and the colour-primary board (Rafat, 2026-12-18 draft).
+            items: [
+              {
+                id: '04.1',
+                title: 'Colour palette in motion',
+                file: 'colour-motion.mp4',
+                shape: 'tall',
+                poster: 'colour-motion-poster.jpg',
+                ground: '#F3F2ED',
+              },
+            ],
           },
         ],
       },
       {
         num: '04.2',
-        title: 'Secondary palette',
-        blocks: [
-          { kind: 'swatches', group: 'secondary' },
-        ],
-      },
-      {
-        num: '04.3',
         title: 'Colour values',
         blocks: [
           {
@@ -245,7 +252,7 @@ export const chapters: GuideChapter[] = [
         ],
       },
       {
-        num: '04.4',
+        num: '04.3',
         title: 'Proportion',
         blocks: [
           {
@@ -282,9 +289,10 @@ export const chapters: GuideChapter[] = [
           {
             kind: 'banners',
             items: [
-              { id: '05.1-A', title: 'Playfair Display specimen', file: 'type-primary.jpg' },
+              // Typography is the motion, then the type style board; the static
+              // Playfair and Inter specimen boards were removed (Rafat, 2026-12-18 draft).
+              { id: '05.1-M', title: 'Typography in motion', file: 'type-motion.mp4', poster: 'type-motion-poster.jpg' },
               { id: '05.1-B', title: 'Type style', file: 'type-style.jpg' },
-              { id: '05.1-C', title: 'Inter specimen', file: 'type-secondary.jpg' },
             ],
           },
         ],

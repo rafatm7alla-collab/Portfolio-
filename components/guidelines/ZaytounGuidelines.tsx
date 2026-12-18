@@ -7,6 +7,7 @@ import { t } from '@/data/i18n'
 import { BlockImage } from '@/components/blocks/BlockImage'
 import { FullBleedBlock } from '@/components/blocks/FullBleedBlock'
 import { LocalVideoBlock } from '@/components/blocks/LocalVideoBlock'
+import { LoopVideo } from '@/components/guidelines/LoopVideo'
 import { Reveal } from '@/components/primitives/Reveal'
 import Link from 'next/link'
 import { Page, Rule } from '@/components/primitives/Layout'
@@ -123,6 +124,38 @@ const labelOn = (hex: string) => (contrast(hex, '#111111') >= contrast(hex, '#ff
  */
 
 function BannerView({ banner }: { banner: Banner }) {
+  if (isReady(banner) && isVideo(banner) && banner.shape === 'tall') {
+    // A 4:5 loop is never cropped: on a phone it fills the width; from
+    // tablet up it sits whole, centred on a full-width band of its own
+    // ground colour, so the page keeps its full-width rhythm.
+    return (
+      <div id={anchor(banner.id)} className="gl-anchor page">
+        <div className="gl-tall-band" style={{ background: banner.ground }}>
+          <LoopVideo
+            className="gl-tall-video"
+            src={`/projects/${SLUG}/${banner.file}`}
+            poster={banner.poster ? `/projects/${SLUG}/${banner.poster}` : ''}
+            label={banner.title}
+          />
+        </div>
+      </div>
+    )
+  }
+
+  if (isReady(banner) && isVideo(banner) && banner.poster) {
+    // A brand loop (no sound, no controls), full width at 16:9, never stops.
+    return (
+      <div id={anchor(banner.id)} className="gl-anchor page">
+        <LoopVideo
+          className="gl-wide-video"
+          src={`/projects/${SLUG}/${banner.file}`}
+          poster={`/projects/${SLUG}/${banner.poster}`}
+          label={banner.title}
+        />
+      </div>
+    )
+  }
+
   if (isReady(banner) && isVideo(banner)) {
     // Same player as the other project pages: muted, looping, starts as it
     // scrolls into view, on a dark ground — never a blank white frame.

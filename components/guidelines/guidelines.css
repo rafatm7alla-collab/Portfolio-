@@ -113,3 +113,12 @@
 @media (max-width: 479px) { .gl-meta { grid-template-columns: 1fr; } }
 .gl-meta-cell { padding-top: 16px; border-top: 1px solid var(--ink); }
 .gl-meta-cell dd { margin-top: 10px; font-size: 0.9375rem; line-height: 1.5; max-width: 32ch; }
+
+/* ── tall (4:5) video banner: whole on its own ground, never cropped ── */
+.gl-tall-band { display: flex; justify-content: center; align-items: center; }
+.gl-tall-video { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: contain; background: transparent; }
+@media (min-width: 768px) {
+  .gl-tall-band { aspect-ratio: 16 / 9; }
+  .gl-tall-video { width: auto; height: 100%; }
+}
+.gl-wide-video { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; background: #F3F2ED; }
